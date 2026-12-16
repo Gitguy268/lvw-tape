@@ -1,0 +1,363 @@
+{
+ "sample_rate": 48000,
+ "channels": {
+  "L": "test signal",
+  "R": "3150 Hz pilot"
+ },
+ "cal_dbfs": -20.0,
+ "levels_db": [
+  -10.0,
+  -3.0,
+  3.0
+ ],
+ "pilot": {
+  "start": 1085760,
+  "end": 25164000,
+  "freq": 3150.0,
+  "level_db": -10.0
+ },
+ "length": 25212000,
+ "seconds": 525.25,
+ "input_sha256": "1e247a9e2fe6882b74ad612b1c6123319b65178b16e7e4937b861fa63d36fd86",
+ "chirp": {
+  "seconds": 0.02,
+  "f0": 300,
+  "f1": 6000
+ },
+ "sync_gaps": {
+  "sync_start": [
+   0.25,
+   0.35
+  ],
+  "sync_mark": [
+   0.3,
+   0.2
+  ],
+  "sync_end": [
+   0.4,
+   0.15
+  ]
+ },
+ "sections": [
+  {
+   "name": "lead",
+   "start": 0,
+   "length": 48000
+  },
+  {
+   "name": "sync_start",
+   "start": 48000,
+   "length": 29760
+  },
+  {
+   "name": "gap",
+   "start": 77760,
+   "length": 48000
+  },
+  {
+   "name": "hiss",
+   "start": 125760,
+   "length": 960000
+  },
+  {
+   "name": "gap",
+   "start": 1085760,
+   "length": 48000
+  },
+  {
+   "name": "cal_1k",
+   "start": 1133760,
+   "length": 480000,
+   "level_db": 0.0
+  },
+  {
+   "name": "gap",
+   "start": 1613760,
+   "length": 48000
+  },
+  {
+   "name": "tone_3150",
+   "start": 1661760,
+   "length": 2880000,
+   "level_db": 0.0
+  },
+  {
+   "name": "gap",
+   "start": 4541760,
+   "length": 48000
+  },
+  {
+   "name": "sync_mark",
+   "start": 4589760,
+   "length": 24960,
+   "level_db": -10.0
+  },
+  {
+   "name": "gap",
+   "start": 4614720,
+   "length": 48000
+  },
+  {
+   "name": "sweep",
+   "start": 4662720,
+   "length": 480000,
+   "level_db": -10.0
+  },
+  {
+   "name": "gap",
+   "start": 5142720,
+   "length": 48000
+  },
+  {
+   "name": "noise",
+   "start": 5190720,
+   "length": 384000,
+   "level_db": -10.0
+  },
+  {
+   "name": "gap",
+   "start": 5574720,
+   "length": 48000
+  },
+  {
+   "name": "music",
+   "start": 5622720,
+   "length": 1080000,
+   "level_db": -10.0,
+   "split": "train",
+   "source": "Polonaise in A flat major 'Heroique', Op. 53.flac"
+  },
+  {
+   "name": "music",
+   "start": 6702720,
+   "length": 1080000,
+   "level_db": -10.0,
+   "split": "train",
+   "source": "Loyalty Freak Music - INSTRUMENTAL R&B BEATS TO SING OR RAP ON - 04 Dirty shoes blues.flac"
+  },
+  {
+   "name": "music",
+   "start": 7782720,
+   "length": 1080000,
+   "level_db": -10.0,
+   "split": "train",
+   "source": "The Real Thing -130 BPM.flac"
+  },
+  {
+   "name": "music",
+   "start": 8862720,
+   "length": 1080000,
+   "level_db": -10.0,
+   "split": "train",
+   "source": "Midnight Carousel _ Tyler Havlicek.flac"
+  },
+  {
+   "name": "music",
+   "start": 9942720,
+   "length": 720000,
+   "level_db": -10.0,
+   "split": "test",
+   "source": "Loyalty Freak Music - INSTRUMENTAL R&B BEATS TO SING OR RAP ON - 13 Harsh Love.flac"
+  },
+  {
+   "name": "music",
+   "start": 10662720,
+   "length": 720000,
+   "level_db": -10.0,
+   "split": "test",
+   "source": "Waltz in C sharp minor, Op. 64 no. 2.flac"
+  },
+  {
+   "name": "gap",
+   "start": 11382720,
+   "length": 48000
+  },
+  {
+   "name": "sync_mark",
+   "start": 11430720,
+   "length": 24960,
+   "level_db": -3.0
+  },
+  {
+   "name": "gap",
+   "start": 11455680,
+   "length": 48000
+  },
+  {
+   "name": "sweep",
+   "start": 11503680,
+   "length": 480000,
+   "level_db": -3.0
+  },
+  {
+   "name": "gap",
+   "start": 11983680,
+   "length": 48000
+  },
+  {
+   "name": "noise",
+   "start": 12031680,
+   "length": 384000,
+   "level_db": -3.0
+  },
+  {
+   "name": "gap",
+   "start": 12415680,
+   "length": 48000
+  },
+  {
+   "name": "music",
+   "start": 12463680,
+   "length": 1080000,
+   "level_db": -3.0,
+   "split": "train",
+   "source": "Polonaise in A flat major 'Heroique', Op. 53.flac"
+  },
+  {
+   "name": "music",
+   "start": 13543680,
+   "length": 1080000,
+   "level_db": -3.0,
+   "split": "train",
+   "source": "Loyalty Freak Music - INSTRUMENTAL R&B BEATS TO SING OR RAP ON - 04 Dirty shoes blues.flac"
+  },
+  {
+   "name": "music",
+   "start": 14623680,
+   "length": 1080000,
+   "level_db": -3.0,
+   "split": "train",
+   "source": "The Real Thing -130 BPM.flac"
+  },
+  {
+   "name": "music",
+   "start": 15703680,
+   "length": 1080000,
+   "level_db": -3.0,
+   "split": "train",
+   "source": "Midnight Carousel _ Tyler Havlicek.flac"
+  },
+  {
+   "name": "music",
+   "start": 16783680,
+   "length": 720000,
+   "level_db": -3.0,
+   "split": "test",
+   "source": "Loyalty Freak Music - INSTRUMENTAL R&B BEATS TO SING OR RAP ON - 13 Harsh Love.flac"
+  },
+  {
+   "name": "music",
+   "start": 17503680,
+   "length": 720000,
+   "level_db": -3.0,
+   "split": "test",
+   "source": "Waltz in C sharp minor, Op. 64 no. 2.flac"
+  },
+  {
+   "name": "gap",
+   "start": 18223680,
+   "length": 48000
+  },
+  {
+   "name": "sync_mark",
+   "start": 18271680,
+   "length": 24960,
+   "level_db": 3.0
+  },
+  {
+   "name": "gap",
+   "start": 18296640,
+   "length": 48000
+  },
+  {
+   "name": "sweep",
+   "start": 18344640,
+   "length": 480000,
+   "level_db": 3.0
+  },
+  {
+   "name": "gap",
+   "start": 18824640,
+   "length": 48000
+  },
+  {
+   "name": "noise",
+   "start": 18872640,
+   "length": 384000,
+   "level_db": 3.0
+  },
+  {
+   "name": "gap",
+   "start": 19256640,
+   "length": 48000
+  },
+  {
+   "name": "music",
+   "start": 19304640,
+   "length": 1080000,
+   "level_db": 3.0,
+   "split": "train",
+   "source": "Polonaise in A flat major 'Heroique', Op. 53.flac"
+  },
+  {
+   "name": "music",
+   "start": 20384640,
+   "length": 1080000,
+   "level_db": 3.0,
+   "split": "train",
+   "source": "Loyalty Freak Music - INSTRUMENTAL R&B BEATS TO SING OR RAP ON - 04 Dirty shoes blues.flac"
+  },
+  {
+   "name": "music",
+   "start": 21464640,
+   "length": 1080000,
+   "level_db": 3.0,
+   "split": "train",
+   "source": "The Real Thing -130 BPM.flac"
+  },
+  {
+   "name": "music",
+   "start": 22544640,
+   "length": 1080000,
+   "level_db": 3.0,
+   "split": "train",
+   "source": "Midnight Carousel _ Tyler Havlicek.flac"
+  },
+  {
+   "name": "music",
+   "start": 23624640,
+   "length": 720000,
+   "level_db": 3.0,
+   "split": "test",
+   "source": "Loyalty Freak Music - INSTRUMENTAL R&B BEATS TO SING OR RAP ON - 13 Harsh Love.flac"
+  },
+  {
+   "name": "music",
+   "start": 24344640,
+   "length": 720000,
+   "level_db": 3.0,
+   "split": "test",
+   "source": "Waltz in C sharp minor, Op. 64 no. 2.flac"
+  },
+  {
+   "name": "gap",
+   "start": 25064640,
+   "length": 48000
+  },
+  {
+   "name": "sync_end",
+   "start": 25112640,
+   "length": 27360
+  },
+  {
+   "name": "gap",
+   "start": 25140000,
+   "length": 24000
+  },
+  {
+   "name": "tail",
+   "start": 25164000,
+   "length": 48000
+  }
+ ]
+}

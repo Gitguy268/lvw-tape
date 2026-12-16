@@ -1,0 +1,8 @@
+.venv/
+.cache/
+__pycache__/
+._*
+.DS_Store
+# big audio goes to the HF dataset, not git
+*.wav
+runs/
