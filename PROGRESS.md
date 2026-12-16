@@ -48,3 +48,57 @@ level, measured wow and flutter, measured hiss) as a "my deck" tape option in
 - Publishing the kit later: input.wav is 151 MB, over GitHub's 100 MB file limit, so it goes in
   an HF dataset or a release asset. make_kit.py reads the local audiocheck raw/ folder; the
   published version should fetch the 6 clips from their archive.org URLs (ATTRIBUTION.md).
+
+## Plan (sent 2026-12-16, waiting for OK)
+
+Data
+- The user's takes of kit/input.wav (one per tape type) plus takes/source.wav. Music in it is CC0
+  (kit/ATTRIBUTION.md); the rest is generated. The recordings are the user's own; publish them
+  as CC0 with the kit (HF dataset Lucasgitguy-co/lvw-tape-kit), unless the user says no.
+- Frozen test set: the last 30 s of each music block (2 clips never trained on) at all 3 levels,
+  per tape type. Real tape only.
+- Baseline: the deck app's current TapeChain (NR off, matching type, hiss and W&F off) run in
+  Node on the same input, given one best-fit gain and delay before ESR.
+- Scope: the kit records the left track only, so the model is the left track of one deck, run on
+  both channels in the app. Same W&F on both channels (one capstan), independent hiss per channel.
+
+Model
+- Nonlinear: NAM-style LSTM, hidden 24, conditioned per sample on tape type (one-hot) and record
+  level (dB/10), with a learned 64-tap FIR before and after (tape EQ/head bump are mostly linear).
+  About 3.1k parameters. Own PyTorch code; NAM (MIT) for the ESR loss and training recipe.
+  Fallback if ESR misses: NAM "lite" WaveNet (~6k params) if it still fits the worklet budget.
+- Wow and flutter: speed deviation from the pilot during the music sections only (the 60 s tone is
+  kept for the gate), spectrum fitted with sinusoids at the measured
+  peaks (capstan, roller) plus shaped noise; one fit per tape type.
+- Hiss: PSD of the hiss section per tape type minus the source-take floor, fitted to a 12-band
+  shaped-noise generator.
+
+Compute: Mac M4 CPU (small LSTM is faster on CPU than MPS). Modal not used, $0.
+
+Gate (all must pass, per tape type)
+- ESR = Σ(y−ŷ)²/Σy² ≤ 0.05 on each held-out 30 s block at −10, −3 and +3 dB, against the
+  pilot-corrected recording. Loss and ESR apply the same 3150 Hz notch to target and prediction
+  (pilot crosstalk R→L).
+- Weighted W&F (IEC 60386 weighting, 2-sigma peak) of the model, measured with the same analyser
+  on 5 renders of a 60 s 3150 Hz tone (different seeds, mean), within ±20 % of the real take's
+  60 s tone.
+- Blind ABX, 10 trials, 4–8 s held-out clips: the L channel of the raw (not de-wowed) take vs the
+  full model (nonlinear + W&F + hiss), both mono to both ears, same 3150 Hz notch, same fades,
+  loudness-matched: the user scores 7/10 or fewer.
+- Real time: in Chromium on the M4, the worklet's process() for stereo 48 kHz averages < 1.33 ms
+  per 128-frame block (half the 2.67 ms budget), p99 < 2.67 ms.
+
+App: "My deck" scales the app's audio to the kit's meter reference (0 VU = −20 dBFS sine) and
+adds a record-level setting from −10 to +3 dB; it drives both the gain into the model and the
+level conditioning (continuous, interpolated between the 3 trained levels), with makeup gain after.
+
+align.py requirements: notch 3150 Hz from L; detect pilot dropouts (level drop on R) and mask
+them; check each level mark and the end sync against the pilot map to catch phase-unwrap slips
+(a slip is ~15 samples); finish with a global sub-sample cross-correlation on music.
+
+Exports: ONNX fp32/fp16/int8 for the model repo (int8 ESR reported), and a JSON weights file
+the worklet runs in plain JS (ORT can't run inside an AudioWorklet). Each checked against
+PyTorch. GGUF and MLX don't fit (not an LLM, no Mac app).
+
+Deliver: PR on branch feat/my-deck in the cassette deck ("My deck" tape option), HF model
+Lucasgitguy-co/LvW-Tape (one deck, stated), HF dataset lvw-tape-kit, GitHub Gitguy268/lvw-tape (MIT).
