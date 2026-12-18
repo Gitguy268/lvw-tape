@@ -42,7 +42,7 @@ jobs:
       - name: Published weights and reference audio
         run: |
           pip install -q huggingface_hub
-          hf download Lucasgitguy-co/LvW-Tape lvw-tape.json --include "ref/*" --local-dir hfm
+          hf download Lucasgitguy-co/LvW-Tape lvw-tape.json ref/MAXELL_7.5.in.f32 ref/MAXELL_7.5.out.f32 ref/SCOTCH_3.75.in.f32 ref/SCOTCH_3.75.out.f32 --local-dir hfm
 
       - name: The browser GRU gives the output PyTorch gave
         run: |
