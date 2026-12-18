@@ -85,7 +85,7 @@ bash run.sh all     # or one stage: data, baseline, train, eval, export
 
 `data` downloads the dataset from Zenodo (checksum checked) and aligns every recording to its source sample by sample. `train` runs for `MIN=120` minutes on the CPU and resumes from `runs/gru32/last.pt`; `N=name H=40 bash run.sh train` starts another size. `export` writes every format to `exports/gru32` and checks each against PyTorch. The files are published on [Hugging Face](https://huggingface.co/Lucasgitguy-co/LvW-Tape), not in git.
 
-`kit/` is a recording kit for modelling your own cassette deck: a test signal with a pilot tone and sync chirps, and `RECORD.md` says how to record it. This model does not use it.
+`kit/` is a recording kit for modelling your own cassette deck: a test signal with a pilot tone and sync chirps, and `RECORD.md` says how to record it. This model does not use it. `input.wav` (151 MB) is not in git, and `make_kit.py` reads its six CC0 music clips from a local folder; their sources are in `kit/ATTRIBUTION.md`.
 
 ## Limits
 
