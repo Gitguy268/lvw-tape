@@ -1,0 +1,20 @@
+LvW-Tape
+Copyright (c) 2026 Lucas Van De Weerd
+Code: MIT License (see LICENSE). Model weights on Hugging Face: CC BY 4.0, because they were
+trained on the recordings below.
+
+Training and test data
+  Magnetic Tape Recorder Dataset, by Otto Mikkonen, Alec Wright, Eloi Moliner and Vesa Välimäki,
+  Zenodo, 2023, https://doi.org/10.5281/zenodo.8085482, CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). Used: the Akai reel-to-reel recordings
+  (MiniPulse100 music and silence) for the MAXELL tape at 7.5 ips and the SCOTCH tape at 3.75 ips.
+  The recordings were resampled, aligned and cut into training, validation and test blocks; none
+  of them is in this repository. This project is not affiliated with or endorsed by the authors.
+
+Recording kit (kit/)
+  Music in kit/input.wav is CC0; sources are listed in kit/ATTRIBUTION.md.
+
+Libraries
+  PyTorch (BSD-3-Clause), NumPy and SciPy (BSD-3-Clause), soundfile (BSD-3-Clause),
+  ONNX and ONNX Runtime (Apache-2.0 / MIT), OpenVINO (Apache-2.0), MLX (MIT), gguf (MIT),
+  safetensors (Apache-2.0).

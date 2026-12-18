@@ -6,3 +6,7 @@ __pycache__/
 # big audio goes to the HF dataset, not git
 *.wav
 runs/
+data/
+exports/
+logs/
+hf/stage/

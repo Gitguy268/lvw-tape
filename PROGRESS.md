@@ -15,10 +15,43 @@ level, measured wow and flutter, measured hiss) as a "my deck" tape option in
 
 | Step | State |
 | --- | --- |
-| Kit (kit/) | Done 2026-12-16: input.wav 525 s, cal.wav, layout.json, RECORD.md, capture.sh, check_kit.py passes |
-| Recording | Waiting on the user (deck, USB interface, tape types) |
-| align.py | Not started |
-| Models, gates, PR, HF, GitHub | Not started |
+| Kit (kit/) | Done 2026-12-16, not needed for this model; still usable for the user's own deck |
+| Data | Done 2026-12-17: real Akai reel-to-reel recordings (the user has no recordings and asked for found ones) |
+| Training, test, export | Done 2026-12-17: `runs/gru32`, `exports/gru32` |
+| Gate | **FAIL**: Maxell passes the error limit at every level, Scotch misses it at medium and loud |
+| Blind ABX, deck app PR | Not done (ABX needs the user) |
+| Publishing | Published 2026-12-18 on request: HF Lucasgitguy-co/LvW-Tape, GitHub Gitguy268/lvw-tape |
+
+## Result 2026-12-17
+
+Data: Magnetic Tape Recorder Dataset (Zenodo 8085482, CC BY 4.0, must be credited), tapes
+MAXELL at 7.5 ips and SCOTCH at 3.75 ips. So this is an Akai reel-to-reel, not the user's deck.
+Model: GRU, hidden 32, 48 kHz, 8 samples of look-ahead, one-hot tape type.
+
+Test ESR per level (limit 0.05), 15 minutes held out per tape:
+
+| | Maxell quiet | medium | loud | Scotch quiet | medium | loud |
+| --- | --- | --- | --- | --- | --- | --- |
+| No model | 0.585 | 0.760 | 0.926 | 0.659 | 0.791 | 0.925 |
+| After 1 hour | 0.015 | 0.054 | 0.062 | 0.024 | 0.107 | 0.102 |
+| After 2 hours | 0.017 | **0.045** | **0.042** | 0.022 | **0.077** | **0.069** |
+
+- Wow and flutter: model/real 0.970 (Maxell) and 0.922 (Scotch), limit 0.8 to 1.2: pass.
+- Hiss spectrum is 0.77 and 0.82 dB from held-out hiss.
+- The 2-hour row is the second look at the test set. The change between the looks (validation
+  clips spread over the whole tape, cosine learning rate) was chosen on validation data.
+- The best checkpoint came about 6 training minutes into the second hour (step 4,600, validation
+  0.042 / 0.051); the rest of the hour did not beat it. More minutes will not fix Scotch.
+- In the first-hour model 58 % (Maxell) and 64 % (Scotch) of the remaining error was above 5 kHz.
+- Exports against PyTorch, largest difference: ONNX 3e-7, fp16 2e-4, int8 2.7e-3, OpenVINO 3e-4,
+  MLX 2e-7, GGUF f32 2e-7 / f16 6e-5, browser JS 2e-7.
+- Real time, measured with the other jobs paused: 0.63 ms mean per stereo 128-frame block in a
+  Chromium 160 AudioWorklet (offline render, at most 1 of 7,500 blocks took 3 ms or more), and
+  0.60 ms mean / 0.62 ms p99 in Node: pass (limits 1.33 and 2.67 ms). `checks.json` still holds
+  2.65 / 12.6 ms, taken while other training kept every core busy; `js-check.json` is the idle run.
+
+Run again: `bash run.sh all`, or one stage: `data baseline train eval export`. Training resumes
+from `runs/gru32/last.pt`; `N=name H=40 MIN=120 bash run.sh train` starts another model.
 
 ## Kit design (decided 2026-12-16)
 
@@ -49,7 +82,7 @@ level, measured wow and flutter, measured hiss) as a "my deck" tape option in
   an HF dataset or a release asset. make_kit.py reads the local audiocheck raw/ folder; the
   published version should fetch the 6 clips from their archive.org URLs (ATTRIBUTION.md).
 
-## Plan (sent 2026-12-16, waiting for OK)
+## Original plan for the user's own deck (2026-12-16, replaced by the result above)
 
 Data
 - The user's takes of kit/input.wav (one per tape type) plus takes/source.wav. Music in it is CC0
